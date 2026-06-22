@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "651075179634",
+    "project_id": "my-awesome-project-id-64456787",
+    "storage_bucket": "my-awesome-project-id-64456787.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:651075179634:android:a7ad52791b49cca4061eeb",
+        "android_client_info": {
+          "package_name": "com.example.faithapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBBN15C0lzlbTNEdJsYz6foLlqJ52BUIfs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

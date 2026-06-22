@@ -7,6 +7,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -194,24 +195,45 @@ fun DashScreen(navController: NavController){
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Floating Secondary Navbar
+                        // Floating Secondary Navbar (Functional Buttons)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 20.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
+                                .horizontalScroll(rememberScrollState())
+                                .padding(horizontal = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("Shows", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                            Text("Movies", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                            Text(
-                                text = "Calculator",
-                                color = Color.White,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier.clickable { navController.navigate(com.example.faithapp.navigation.ROUTE_CALC) }
-                            )
-                            Text("News & Hot", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                            Button(
+                                onClick = { navController.navigate(com.example.faithapp.navigation.ROUTE_CALC) },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray),
+                                shape = RoundedCornerShape(8.dp),
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                            ) {
+                                Text("Calculator", color = Color.White, fontSize = 13.sp)
+                            }
+
+                            Button(
+                                onClick = { navController.navigate(com.example.faithapp.navigation.ROUTE_ADD_PRODUCT) },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                                shape = RoundedCornerShape(8.dp),
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                            ) {
+                                Text("Add Product", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            }
+
+                            Button(
+                                onClick = { navController.navigate(com.example.faithapp.navigation.ROUTE_VIEW_PRODUCTS) },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
+                                shape = RoundedCornerShape(8.dp),
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                            ) {
+                                Text("View Products", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            }
+                            
+                            // Other links as Text for balance
+                            Text("Shows", color = Color.White, fontSize = 14.sp, modifier = Modifier.padding(start = 10.dp))
+                            Text("Movies", color = Color.White, fontSize = 14.sp)
                         }
                     }
 

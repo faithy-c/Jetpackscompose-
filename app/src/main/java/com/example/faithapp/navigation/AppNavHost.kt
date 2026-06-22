@@ -13,12 +13,17 @@ import com.example.faithapp.ui.theme.screens.dash.DashScreen
 import com.example.faithapp.ui.theme.screens.splashscreen.SplashScreen
 import com.example.faithapp.ui.theme.screens.intentscreen.IntentScreen
 import com.example.faithapp.ui.theme.screens.calc.Calc
+import com.example.faithapp.ui.theme.screens.productscreen.AddProductScreen
+import com.example.faithapp.ui.theme.screens.productscreen.UpdateProductScreen
+import com.example.faithapp.ui.theme.screens.productscreen.ViewProductsScreen
 import com.example.faithapp.ui.theme.screens.safaricom.SafaricomScreen
 
 @Composable
-fun AppNavHost(modifier: Modifier = Modifier,
-               navController: NavHostController = rememberNavController(),
-               startDestination: String = ROUTE_SPLASH) {
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController(),
+    startDestination: String = ROUTE_SPLASH,
+) {
     NavHost(modifier = modifier, navController = navController, startDestination = startDestination){
         composable(ROUTE_SPLASH){
             SplashScreen(navController = navController)
@@ -43,6 +48,16 @@ fun AppNavHost(modifier: Modifier = Modifier,
         }
         composable(ROUTE_SAFARICOM){
             SafaricomScreen(navController = navController)
+        }
+        composable(ROUTE_ADD_PRODUCT){
+            AddProductScreen(navController = navController)
+        }
+        composable(ROUTE_VIEW_PRODUCTS){
+            ViewProductsScreen(navController = navController)
+        }
+        composable(ROUTE_UPDATE_PRODUCT + "/{productId}"){ backStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId") ?: ""
+            UpdateProductScreen(navController = navController, productId = productId)
         }
     }
 

@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -38,14 +39,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.example.faithapp.data.AuthViewModel
 import com.example.faithapp.navigation.ROUTE_LOGIN
 import com.example.faithapp.ui.theme.FaithAPPTheme
 
 @Composable
 fun RegisterScreen(navController: NavHostController, modifier: Modifier = Modifier) {
-    var fullname by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     Column(
         modifier = modifier
@@ -77,8 +81,8 @@ fun RegisterScreen(navController: NavHostController, modifier: Modifier = Modifi
         Spacer(modifier = Modifier.height(40.dp))
 
         OutlinedTextField(
-            value = fullname,
-            onValueChange = { fullname = it },
+            value = username,
+            onValueChange = { username = it },
             label = { Text("Enter Fullname", color = Color.LightGray) },
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = { Icon(imageVector = Icons.Default.Person, contentDescription = "Person", tint = Color.Red) },
@@ -127,11 +131,33 @@ fun RegisterScreen(navController: NavHostController, modifier: Modifier = Modifi
             ),
             shape = RoundedCornerShape(8.dp)
         )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        OutlinedTextField(
+            value = confirm,
+            onValueChange = { confirm = it },
+            label = { Text("Confirm your Password", color = Color.LightGray) },
+            modifier = Modifier.fillMaxWidth(),
+            leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = "Confirm Password", tint = Color.Red) },
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Color.Red,
+                unfocusedBorderColor = Color.DarkGray,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            shape = RoundedCornerShape(8.dp)
+        )
         
         Spacer(modifier = Modifier.height(40.dp))
         
         Button(
-            onClick = { /* TODO: Add register logic */ },
+            onClick = {
+                val myregister = AuthViewModel(navController, context)
+                myregister.signup(username.trim(), email.trim(), confirm.trim(), password.trim())
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(55.dp),

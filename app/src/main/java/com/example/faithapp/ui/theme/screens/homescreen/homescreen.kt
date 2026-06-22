@@ -51,7 +51,7 @@ fun Homescreen(navController: NavHostController) {
         )
 
         Image(
-            painter = painterResource(R.drawable.image),
+            painter = painterResource(id = R.drawable.image),
             contentDescription = "FaithAPP Icon",
             modifier = Modifier.size(250.dp)
         )

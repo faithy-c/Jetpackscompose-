@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -28,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.example.faithapp.data.AuthViewModel
 import com.example.faithapp.navigation.ROUTE_DASHBOARD
 import com.example.faithapp.ui.theme.FaithAPPTheme
 
@@ -44,6 +45,7 @@ import com.example.faithapp.ui.theme.FaithAPPTheme
 fun Loginscreen(navController: NavHostController, modifier: Modifier = Modifier) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     Column(
         modifier = modifier
@@ -51,7 +53,7 @@ fun Loginscreen(navController: NavHostController, modifier: Modifier = Modifier)
             .background(Color.Black)
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = "Welcome back",
@@ -111,7 +113,8 @@ fun Loginscreen(navController: NavHostController, modifier: Modifier = Modifier)
         Spacer(modifier = Modifier.height(40.dp))
 
         Button(
-            onClick = { navController.navigate(ROUTE_DASHBOARD) },
+            onClick = { val mylogin= AuthViewModel(navController, context)
+                      mylogin.login(email.trim(), password.trim())},
             modifier = Modifier
                 .fillMaxWidth()
                 .height(55.dp),
